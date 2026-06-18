@@ -1,0 +1,30 @@
+# ProductPulse - .gitignore
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment (recreate from requirements.txt)
+.venv/
+venv/
+env/
+
+# Secrets - real env files (the committed template is .env.example)
+.env
+.env.*
+!.env.example
+
+# Runtime-generated reports - keep curated samples + the dir placeholder
+/outputs/*
+!/outputs/.gitkeep
+!/outputs/samples/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

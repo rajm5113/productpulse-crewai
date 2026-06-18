@@ -1,0 +1,23 @@
+# ProductPulse — pinned dependencies (Python 3.13)
+# Install into the project venv only:  .venv\Scripts\pip.exe install -r requirements.txt
+
+# --- Core multi-agent framework (released in lockstep; keep versions matched) ---
+crewai==1.14.7
+crewai-tools==1.14.7
+# LiteLLM enables Groq models (CrewAI 1.14 made it optional; Groq is not a native provider)
+litellm==1.89.1
+# Google Gemini native provider (primary LLM backend; Groq is the automatic fallback)
+google-genai==2.8.0
+
+# --- Web UI ---
+streamlit==1.58.0
+
+# --- Data / Voice-of-Customer CSV tool ---
+pandas==2.2.3
+
+# --- Configuration / secrets ---
+python-dotenv==1.2.2
+
+# --- Report export (Markdown -> HTML -> PDF) ---
+markdown==3.10.2
+xhtml2pdf==0.2.17

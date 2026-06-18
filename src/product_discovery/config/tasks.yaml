@@ -1,0 +1,84 @@
+# ProductPulse - task definitions (7 tasks)
+# Research tasks (market/competitor/voc) run in parallel; synthesis tasks run sequentially.
+
+market_research_task:
+  description: >
+    Research the market for {product_name} ({product_description}), targeting {target_market}.
+    Cover: the market opportunity (with any sizing clearly labeled as an estimate), 3-5 key
+    trends, and the most attractive target segments. Use web search if a search tool is
+    available; otherwise reason from your knowledge and label estimates.
+  expected_output: >
+    A concise Markdown brief (250-400 words) with three sections: Market Opportunity,
+    Key Trends, Target Segments.
+
+competitor_task:
+  description: >
+    Identify and analyze the main competitors of {product_name} ({product_description}).
+    For each competitor capture positioning, key features, pricing (if known), strengths and
+    weaknesses. Then produce a SWOT for our product and a short positioning summary. Use
+    web search/scraping if those tools are available.
+  expected_output: >
+    A CompetitorMatrix with 3-6 competitors, a SWOT for our product, and a brief summary.
+
+voc_task:
+  description: >
+    Analyze customer reviews for {product_name}. The reviews CSV path is: "{reviews_csv_path}"
+    (it may be empty). Call the "Customer Review CSV Summarizer" tool with that exact path to
+    get a digest, then extract overall sentiment, recurring themes (each with a frequency and
+    a representative quote), and the top pain points. If the digest begins with "NO_REVIEWS:",
+    return a valid analysis with total_reviews=0, overall_sentiment='unknown', empty themes,
+    and explain the absence in the summary - do not invent reviews.
+  expected_output: >
+    A VoCInsights object: total_reviews, overall_sentiment, average_rating (if available),
+    themes, top_pain_points, and a short summary.
+
+brd_task:
+  description: >
+    Write a Business Requirements Document for {product_name} ({product_description}), target
+    market {target_market}. Synthesize the research provided below.
+
+    MARKET BRIEF:
+    {market_brief}
+
+    COMPETITIVE ANALYSIS (summary):
+    {competitor_summary}
+
+    VOICE OF CUSTOMER (summary):
+    {voc_summary}
+
+    Produce these sections: Problem Statement, Objectives, Scope (In / Out), Functional
+    Requirements, Non-Functional Requirements, Assumptions. Ground every requirement in the
+    research above.
+  expected_output: >
+    A well-structured Markdown BRD containing all of the sections listed above.
+
+backlog_task:
+  description: >
+    Based on the BRD (provided as context), create a prioritized product backlog for
+    {product_name}. Write 5-8 Agile user stories, each with: a title, the story in
+    "As a..., I want..., so that..." form, 2-4 testable acceptance criteria, a MoSCoW label
+    (Must/Should/Could/Won't), and RICE inputs (reach as an integer, impact, confidence 0-1,
+    effort in person-weeks). Order the stories highest priority first.
+  expected_output: >
+    A Backlog object with the prioritized user stories and a short prioritization note.
+
+report_task:
+  description: >
+    Assemble an executive-ready narrative for {product_name} using the BRD and backlog
+    (provided as context). Begin with a tight Executive Summary that states the opportunity,
+    the key findings, and a clear recommendation. Then give a brief synthesis tying the
+    requirements and the top backlog priorities together. Do not invent facts; assemble and
+    tighten the analysts' work. Keep it under ~400 words.
+  expected_output: >
+    A Markdown narrative that starts with an "Executive Summary" heading.
+
+critique_task:
+  description: >
+    Red-team the full analysis and plan for {product_name}. Using the BRD, backlog, and
+    report narrative (provided as context), identify: the riskiest unproven assumptions, the
+    weakest or untestable requirements, and why the single highest-priority backlog item
+    might fail. Then assign an overall confidence score from 0 (very weak) to 1 (very strong)
+    and a one-line verdict. Be skeptical, specific, and fair.
+  expected_output: >
+    A CritiqueReport with: risky_assumptions, weak_requirements, top_backlog_risk,
+    confidence (a float 0-1), and a one-line verdict.
