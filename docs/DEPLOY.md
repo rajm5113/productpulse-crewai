@@ -37,6 +37,16 @@ Link recruiters straight to the rendered report with the demo query param:
 https://<your-app>.streamlit.app/?demo=1
 ```
 
+## Troubleshooting
+
+- **`ModuleNotFoundError` on startup + logs say "Using Python 3.14…"** — CrewAI requires Python **< 3.14**,
+  so it can't install on 3.14. Fix: set **Python 3.13** in the app's **Advanced settings** (easiest to
+  delete the app and redeploy, choosing 3.13 *before* clicking Deploy).
+- **`Invalid format: please enter valid TOML` in Secrets** — Secrets are TOML: values must be **quoted**
+  with spaces around `=`. Use `GEMINI_API_KEY = "..."`, not `GEMINI_API_KEY=...`. (Or skip Secrets entirely
+  and run in demo mode — recommended above.)
+- **Keys exposed?** If your keys ever appear in a screenshot/screen-share, rotate them at the provider.
+
 ## Resource notes
 - Free tier ~1 GB RAM. Demo mode is light (no CrewAI import). A *live* run on the cloud is heavier and may
   be slow or memory-tight; the demo is the reliable public path.
