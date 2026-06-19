@@ -208,7 +208,10 @@ with st.sidebar:
     st.write(("OK " if _serper_present() else "(optional) ") + "SERPER_API_KEY")
     st.subheader("Models")
     st.code(f"primary: {_analyst_model()}\nwriter:  {_writer_model()}")
-    max_rpm = st.slider("max_rpm (Groq throttle)", 5, 60, 25, help="Requests/min cap for the synthesis crew.")
+    max_rpm = st.slider(
+        "max_rpm (LLM requests/min throttle)", 5, 60, 25,
+        help="Caps LLM API requests per minute; CrewAI waits to stay under it. Lower = safer on free tiers (slower); higher = faster.",
+    )
     import os as _os
 
     _os.environ["CREW_MAX_RPM"] = str(max_rpm)

@@ -56,11 +56,13 @@ def _configure_litellm() -> None:
 
 _configure_litellm()
 
-# Primary = Gemini (high free limits); fallback = Groq.
-DEFAULT_ANALYST_MODEL = "gemini/gemini-2.5-flash"
-DEFAULT_WRITER_MODEL = "gemini/gemini-2.5-flash"
-DEFAULT_ANALYST_FALLBACK = "groq/llama-3.3-70b-versatile"
-DEFAULT_WRITER_FALLBACK = "groq/llama-3.1-8b-instant"
+# Model strategy (primary = Gemini, fallback = Groq), chosen per task:
+#   Reasoning tier  -> analysis/research/critique agents: capable models.
+#   Writing tier    -> the report writer: lighter/faster model (fluent assembly, not deep reasoning).
+DEFAULT_ANALYST_MODEL = "gemini/gemini-2.5-flash"        # reasoning tier (primary)
+DEFAULT_WRITER_MODEL = "gemini/gemini-2.5-flash-lite"    # writing tier  (primary) - lighter/faster
+DEFAULT_ANALYST_FALLBACK = "groq/llama-3.3-70b-versatile"  # reasoning tier (fallback) - 70B
+DEFAULT_WRITER_FALLBACK = "groq/llama-3.1-8b-instant"      # writing tier  (fallback) - fast 8B
 
 RATE_LIMIT_HELP = (
     "The LLM provider rejected the request with a rate/quota limit and no working fallback was "
@@ -70,13 +72,19 @@ RATE_LIMIT_HELP = (
 )
 
 _LIMIT_KEYS = (
+    # rate / quota limits
     "rate_limit", "rate limit", "tokens per minute", "ratelimiterror",
     "quota", "resource_exhausted", "resource exhausted", "429", "too many requests",
+    # transient provider overload (also worth failing over)
+    "503", "unavailable", "overloaded", "high demand",
 )
 
 
 def is_rate_limit_error(exc: BaseException) -> bool:
-    """True if an exception looks like a provider rate/quota limit (Groq or Gemini)."""
+    """True if an exception is a provider rate/quota limit OR a transient overload (503/unavailable).
+
+    Used to decide when to fail over from the primary model to the fallback model.
+    """
     s = str(exc).lower()
     return any(k in s for k in _LIMIT_KEYS)
 

@@ -40,6 +40,8 @@ flowchart TD
 | 🟢 Parallel research | Market Research · Competitive Intel · Voice-of-Customer | market brief · `CompetitorMatrix` + SWOT · `VoCInsights` |
 | 🔵 Sequential synthesis | Requirements Analyst · Backlog Specialist · Report Writer · **Critic** | BRD · `Backlog` (RICE) · exec summary · **`CritiqueReport` + confidence** |
 
+📐 **Deep dive:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — full workflow walkthrough, the per-agent **model strategy** (reasoning vs. writing tier; Gemini primary + Groq fallback), and the failover mechanism.
+
 ## Skills demonstrated
 
 - **Multi-agent orchestration** with **CrewAI Flows** (`@start` / `@listen` / `and_`) — true parallel
