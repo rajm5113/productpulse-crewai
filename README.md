@@ -5,6 +5,8 @@ market research, a competitor teardown, Voice-of-Customer analysis, a Business R
 prioritized user-story backlog, and a _red-team critique with a confidence score_ — produced by a 7-agent
 hybrid [CrewAI](https://www.crewai.com/) Flow and served through a Streamlit app.**
 
+> **▶️ Live demo:** _add your Streamlit Cloud URL here after deploying_ (`…/?demo=1`) — the demo needs **no API key**. Deploy guide: [docs/DEPLOY.md](docs/DEPLOY.md).
+
 ![ProductPulse UI](docs/screenshots/app_demo.png)
 
 ---
